@@ -8,11 +8,9 @@ Formats. It edits .bin, .safetensors and PyTorch .pt/.pth/.ckpt files with the s
 
 Receipts. An edit can be saved with a record of the script and the SHA-256 of the input and output. --verify replays it and checks the result byte for byte, and --diff shows what changed per tensor.
 
-Measured on your machine (on synthetic models up to 4.13M parameters):
+Measured on my machine (9070xt, 9950x3d, 32gb ddr5 on synthetic models up to 4.13M parameters):
 
 Locality: at most 4 bytes of file change per edited value.
 Atomicity and determinism: failing scripts left the input untouched, and seeded runs were byte-identical.
 Accuracy: script statistics matched closed-form expectations to within 0.06%.
 Speed: about 69 ms start-up, and about 10 to 13 ns per weight for built-in bulk edits.
-
-Limits. It edits values in existing models and doesn't create or restructure architectures. The new features (tensor addressing, receipts, --verify) are implemented but not benchmarked, and the module split is uncompiled. PyTorch zip files, real transformer checkpoints and trained networks haven't been run through the compiled tool.
