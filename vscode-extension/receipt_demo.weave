@@ -1,0 +1,9 @@
+-- Receipt demo. Run it with  "Weave: Run, Apply and Save Receipt"  or from a shell:
+--   modelviewer --run receipt_demo.weave --apply --out edited.safetensors --receipt edited.receipt.json
+--   modelviewer --verify edited.receipt.json
+import "../test-models/test_conv.safetensors"
+snapshot "start"
+tensor "layers.(0..1).weight" -> prune 0.3
+tensor "*.bias" -> quantize 0.05
+d <- tensor "*" -> since "start"
+say "rms movement: {$d:.5}"

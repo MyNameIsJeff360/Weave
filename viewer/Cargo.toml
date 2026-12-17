@@ -1,0 +1,18 @@
+[package]
+name = "modelviewer"
+version = "0.4.1"
+edition = "2021"
+rust-version = "1.76"
+description = "NN model viewer with the Weave weight-editing language (.bin, .safetensors, .pt, .ckpt)"
+
+# Reconstructed from the imports in src/main.rs (the original Cargo.toml was not available).
+# egui is pinned to 0.29 on purpose: the source uses the 3-argument `rect_stroke`, which
+# egui 0.31+ replaced. If you already have a working Cargo.toml, keep yours and just make
+# sure the package name matches what you set in the VS Code "weave.viewerPath" setting.
+[dependencies]
+eframe = "0.29"
+egui_plot = "0.29"
+rfd = "0.15"
+
+[profile.release]
+opt-level = 3

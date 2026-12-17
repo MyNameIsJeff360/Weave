@@ -1,0 +1,28 @@
+-- load a checkpoint from disk (forward slashes are easiest on Windows)
+import "C:/Users/User/Downloads/saved/latest.bin"
+
+-- prune tiny weights in layers 2 to 4
+/2..4/*/* -> small 0.02 -> zero
+
+thr <- 0.02
+/*/*/* -> small $thr -> zero
+
+each l in 0..$depth-1 {
+    n <- /$l -> per out -> norm
+    each o, v in $n {
+        when $v < 0.1 {
+            /$l/$o -> zero
+            /$l/$o/bias -> = 0
+        } otherwise {
+            say "layer {$l} out {$o}: rms {(/$l/$o -> rms):.4}"
+        }
+    }
+}
+
+to soften lay amount {
+    /$lay/*/* -> big 0.5 -> * (1 - $amount)
+    give 1
+}
+soften(3, 0.1)
+
+/2/*/* -> map sign($w) * max(abs($w) - 0.01, 0)

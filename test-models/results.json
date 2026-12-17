@@ -1,0 +1,375 @@
+{
+ "E1_codecs": {
+  "f16_decode_patterns": 65536,
+  "f16_decode_mismatches": 0,
+  "f16_roundtrip_mismatches_nonNaN": 0,
+  "f16_roundtrip_NaN_stays_NaN": true,
+  "f16_encode_samples": 8190461,
+  "f16_tie_cases": 63487,
+  "f16_encode_mismatches_vs_numpy_RNE": 0,
+  "f16_encode_NaN_ok": true,
+  "bf16_roundtrip_mismatches_nonNaN": 0,
+  "bf16_encode_samples": 1996071,
+  "bf16_encode_mismatches_vs_nearest_even_table": 0
+ },
+ "E2_layout_inference": {
+  "configs_tested(L=1..64,C=1..512)": 32768,
+  "default_pick_equals_truth": 32671,
+  "default_pick_accuracy_pct": 99.7,
+  "configs_with_more_than_one_candidate": 4143,
+  "accuracy_L=7_pct": 100.0,
+  "accuracy_L_1_to_16_pct": 99.89,
+  "realistic_widths_accuracy_pct": 98.44,
+  "realistic_widths_configs": 832,
+  "examples_wrong_(L,C,top3)": [
+   [
+    1,
+    166,
+    [
+     [
+      13,
+      46
+     ],
+     [
+      1,
+      166
+     ],
+     [
+      1079,
+      5
+     ]
+    ]
+   ],
+   [
+    3,
+    11,
+    [
+     [
+      10,
+      6
+     ],
+     [
+      3,
+      11
+     ],
+     [
+      330,
+      1
+     ]
+    ]
+   ],
+   [
+    3,
+    31,
+    [
+     [
+      5,
+      24
+     ],
+     [
+      3,
+      31
+     ],
+     [
+      310,
+      3
+     ]
+    ]
+   ],
+   [
+    10,
+    24,
+    [
+     [
+      6,
+      31
+     ],
+     [
+      10,
+      24
+     ],
+     [
+      620,
+      3
+     ]
+    ]
+   ],
+   [
+    13,
+    36,
+    [
+     [
+      3,
+      75
+     ],
+     [
+      13,
+      36
+     ]
+    ]
+   ]
+  ],
+  "truth_always_in_candidate_list": true,
+  "random_N_exact_fit_rate_pct_(n=20000)": 0.16
+ },
+ "E3_padded_fallback": {
+  "fallback_layout_rows(name,N,layers,channels,pad,pad_pct)": [
+   [
+    "tiny 12k",
+    12345,
+    54,
+    5,
+    75,
+    0.608
+   ],
+   [
+    "1M params",
+    1000000,
+    63,
+    42,
+    2834,
+    0.283
+   ],
+   [
+    "11M (ResNet-18-ish)",
+    11689512,
+    64,
+    143,
+    98264,
+    0.841
+   ],
+   [
+    "25.6M (ResNet-50-ish)",
+    25557032,
+    64,
+    211,
+    100568,
+    0.394
+   ],
+   [
+    "86M (ViT-B-ish)",
+    86567656,
+    64,
+    388,
+    170520,
+    0.197
+   ],
+   [
+    "124M (GPT-2 small-ish)",
+    124439808,
+    64,
+    465,
+    135552,
+    0.109
+   ],
+   [
+    "355M",
+    354823168,
+    64,
+    785,
+    172672,
+    0.049
+   ],
+   [
+    "1.5B",
+    1557611200,
+    64,
+    1645,
+    1164480,
+    0.075
+   ]
+  ],
+  "pad_pct_random_N(1e3..3e9)_mean_median_p99_max": [
+   0.084,
+   0.066,
+   0.482,
+   1.55
+  ]
+ },
+ "E4_tensor_ordering": {
+  "ordering_results": {
+   "layers.N.{weight,bias}": "recovers module order for L in {3,7,12,24,40}",
+   "layers.N.{weight,bias} [alphabetical only matches module order?]": false,
+   "features.N.{weight,bias}": "recovers module order for L in {3,7,12,24,40}",
+   "features.N.{weight,bias} [alphabetical only matches module order?]": false,
+   "model.blocks.N.conv.{weight,bias}": "recovers module order for L in {3,7,12,24,40}",
+   "model.blocks.N.conv.{weight,bias} [alphabetical only matches module order?]": false,
+   "convN.{weight,bias} (conv1..convN)": "recovers module order for L in {3,7,12,24,40}",
+   "convN.{weight,bias} (conv1..convN) [alphabetical only matches module order?]": false,
+   "conv+BN interleaved: stream equals [conv.w, conv.b] pairs only?": true
+  }
+ },
+ "E5_inplace_patching": {
+  "safetensors_patch_rows": [
+   {
+    "dtype": "F32",
+    "edited_values": 1,
+    "changed_values_in_file": 1,
+    "differing_bytes": 3,
+    "bytes_per_value": 4,
+    "header_identical": true,
+    "untouched_bit_identical": true,
+    "noedit_roundtrip_identical": true
+   },
+   {
+    "dtype": "F32",
+    "edited_values": 100,
+    "changed_values_in_file": 100,
+    "differing_bytes": 343,
+    "bytes_per_value": 4,
+    "header_identical": true,
+    "untouched_bit_identical": true,
+    "noedit_roundtrip_identical": true
+   },
+   {
+    "dtype": "F32",
+    "edited_values": 5000,
+    "changed_values_in_file": 5000,
+    "differing_bytes": 17518,
+    "bytes_per_value": 4,
+    "header_identical": true,
+    "untouched_bit_identical": true,
+    "noedit_roundtrip_identical": true
+   },
+   {
+    "dtype": "F16",
+    "edited_values": 1,
+    "changed_values_in_file": 1,
+    "differing_bytes": 2,
+    "bytes_per_value": 2,
+    "header_identical": true,
+    "untouched_bit_identical": true,
+    "noedit_roundtrip_identical": true
+   },
+   {
+    "dtype": "F16",
+    "edited_values": 100,
+    "changed_values_in_file": 100,
+    "differing_bytes": 196,
+    "bytes_per_value": 2,
+    "header_identical": true,
+    "untouched_bit_identical": true,
+    "noedit_roundtrip_identical": true
+   },
+   {
+    "dtype": "F16",
+    "edited_values": 5000,
+    "changed_values_in_file": 5000,
+    "differing_bytes": 9545,
+    "bytes_per_value": 2,
+    "header_identical": true,
+    "untouched_bit_identical": true,
+    "noedit_roundtrip_identical": true
+   },
+   {
+    "dtype": "BF16",
+    "edited_values": 1,
+    "changed_values_in_file": 1,
+    "differing_bytes": 2,
+    "bytes_per_value": 2,
+    "header_identical": true,
+    "untouched_bit_identical": true,
+    "noedit_roundtrip_identical": true
+   },
+   {
+    "dtype": "BF16",
+    "edited_values": 100,
+    "changed_values_in_file": 100,
+    "differing_bytes": 153,
+    "bytes_per_value": 2,
+    "header_identical": true,
+    "untouched_bit_identical": true,
+    "noedit_roundtrip_identical": true
+   },
+   {
+    "dtype": "BF16",
+    "edited_values": 5000,
+    "changed_values_in_file": 4987,
+    "differing_bytes": 7587,
+    "bytes_per_value": 2,
+    "header_identical": true,
+    "untouched_bit_identical": true,
+    "noedit_roundtrip_identical": true
+   }
+  ],
+  "torch_zip_patch_rows": [
+   {
+    "edited_values": 0,
+    "storages_touched": 0,
+    "differing_bytes": 0,
+    "expected_max_bytes(4*edits + 8*touched)": 0,
+    "zipfile.testzip_ok": true,
+    "values_read_back_ok": true,
+    "negative_control_(no CRC refresh)_detected": null
+   },
+   {
+    "edited_values": 1,
+    "storages_touched": 1,
+    "differing_bytes": 11,
+    "expected_max_bytes(4*edits + 8*touched)": 12,
+    "zipfile.testzip_ok": true,
+    "values_read_back_ok": true,
+    "negative_control_(no CRC refresh)_detected": true
+   },
+   {
+    "edited_values": 50,
+    "storages_touched": 7,
+    "differing_bytes": 202,
+    "expected_max_bytes(4*edits + 8*touched)": 256,
+    "zipfile.testzip_ok": true,
+    "values_read_back_ok": true,
+    "negative_control_(no CRC refresh)_detected": true
+   },
+   {
+    "edited_values": 3000,
+    "storages_touched": 12,
+    "differing_bytes": 7974,
+    "expected_max_bytes(4*edits + 8*touched)": 12096,
+    "zipfile.testzip_ok": true,
+    "values_read_back_ok": true,
+    "negative_control_(no CRC refresh)_detected": true
+   }
+  ]
+ },
+ "E6_reorder_equivalence": {
+  "output_scale_max_|y|": 2.989527702331543,
+  "reorder_rows": [
+   {
+    "layer": 0,
+    "max_abs_diff_over_5_random_perms": 1.3113021850585938e-06,
+    "relative_to_max_|y|": 4.386318895910898e-07
+   },
+   {
+    "layer": 1,
+    "max_abs_diff_over_5_random_perms": 1.0728836059570312e-06,
+    "relative_to_max_|y|": 3.588806369381644e-07
+   },
+   {
+    "layer": 2,
+    "max_abs_diff_over_5_random_perms": 9.5367431640625e-07,
+    "relative_to_max_|y|": 3.190050106117017e-07
+   },
+   {
+    "layer": 3,
+    "max_abs_diff_over_5_random_perms": 8.344650268554688e-07,
+    "relative_to_max_|y|": 2.7912938428523895e-07
+   },
+   {
+    "layer": 4,
+    "max_abs_diff_over_5_random_perms": 7.152557373046875e-07,
+    "relative_to_max_|y|": 2.392537579587763e-07
+   },
+   {
+    "layer": 5,
+    "max_abs_diff_over_5_random_perms": 4.76837158203125e-07,
+    "relative_to_max_|y|": 1.5950250530585084e-07
+   }
+  ],
+  "worst_relative_diff_all_layers": 4.386318895910898e-07,
+  "float32_eps": 1.1920928955078125e-07,
+  "control_A_forgot_next_layer_inputs_max_diff": 4.372523784637451,
+  "control_B_reorder_last_layer_max_diff": 4.325353145599365,
+  "control_B_output_is_just_permuted_channels": true,
+  "control_C_fixed_position_skip_max_diff": 7.114412307739258
+ }
+}

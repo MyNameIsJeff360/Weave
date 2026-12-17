@@ -1,0 +1,123 @@
+{
+  "name": "weave-language",
+  "displayName": "Weave Language",
+  "description": "Syntax highlighting, Run command, and reproducible-edit receipts for Weave, the weight-editing scripting language used by the NN model viewer.",
+  "version": "0.4.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:weave"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "weave",
+        "aliases": [
+          "Weave",
+          "weave"
+        ],
+        "extensions": [
+          ".weave"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "weave",
+        "scopeName": "source.weave",
+        "path": "./syntaxes/weave.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "weave.run",
+        "title": "Weave: Run Script",
+        "icon": "$(play)"
+      },
+      {
+        "command": "weave.runApply",
+        "title": "Weave: Run Script and Apply (save edits)",
+        "icon": "$(save)"
+      },
+      {
+        "command": "weave.runReceipt",
+        "title": "Weave: Run, Apply and Save Receipt",
+        "icon": "$(verified)"
+      },
+      {
+        "command": "weave.verifyReceipt",
+        "title": "Weave: Verify Receipt..."
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "weave.run",
+          "when": "resourceLangId == weave",
+          "group": "navigation@1"
+        },
+        {
+          "command": "weave.runApply",
+          "when": "resourceLangId == weave",
+          "group": "navigation@2"
+        },
+        {
+          "command": "weave.runReceipt",
+          "when": "resourceLangId == weave",
+          "group": "navigation@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "weave.run",
+          "when": "resourceLangId == weave"
+        },
+        {
+          "command": "weave.runApply",
+          "when": "resourceLangId == weave"
+        },
+        {
+          "command": "weave.runReceipt",
+          "when": "resourceLangId == weave"
+        },
+        {
+          "command": "weave.verifyReceipt"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "weave.run",
+        "key": "ctrl+enter",
+        "when": "editorTextFocus && resourceLangId == weave"
+      }
+    ],
+    "configuration": {
+      "title": "Weave",
+      "properties": {
+        "weave.viewerPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the compiled NN model viewer executable (built from main.rs + formats.rs, e.g. with `cargo build --release`). Required to run Weave scripts."
+        },
+        "weave.modelPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional default model file (.bin, .safetensors, .pt, .pth or .ckpt) passed as --model when the script doesn't start with its own  import \"...\"  statement."
+        },
+        "weave.apply": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, the Run command also saves the edited model back to disk (same as --apply). The separate 'Run Script and Apply' command always does this regardless of this setting."
+        }
+      }
+    }
+  }
+}

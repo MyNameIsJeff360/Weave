@@ -1,0 +1,132 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Weave",
+  "scopeName": "source.weave",
+  "fileTypes": ["weave"],
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#string" },
+    { "include": "#path" },
+    { "include": "#variable" },
+    { "include": "#number" },
+    { "include": "#keyword" },
+    { "include": "#builtin-verb" },
+    { "include": "#builtin-function" },
+    { "include": "#function-def" },
+    { "include": "#operator" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        {
+          "name": "comment.line.double-dash.weave",
+          "begin": "--",
+          "end": "$"
+        }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.weave",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.weave",
+          "match": "\\\\[ntr\"\\\\]"
+        },
+        {
+          "name": "meta.interpolation.weave",
+          "begin": "\\{(?!\\{)",
+          "end": "\\}",
+          "patterns": [
+            { "include": "#path" },
+            { "include": "#variable" },
+            { "include": "#number" },
+            { "include": "#keyword" },
+            { "include": "#builtin-verb" },
+            { "include": "#builtin-function" },
+            { "include": "#operator" },
+            { "include": "#punctuation" },
+            {
+              "name": "constant.numeric.format.weave",
+              "match": ":\\.\\d+"
+            }
+          ]
+        },
+        {
+          "name": "constant.character.escape.weave",
+          "match": "\\{\\{|\\}\\}"
+        }
+      ]
+    },
+    "path": {
+      "comment": "Weight addresses like /3/5/2/center, /0..2,5/*/*, /$l/$o/*",
+      "name": "variable.other.constant.path.weave",
+      "match": "(?<![\\w)\\]])/(?:[A-Za-z0-9_*$.,-]+)(?:/[A-Za-z0-9_*$.,-]*)*"
+    },
+    "variable": {
+      "name": "variable.other.readwrite.weave",
+      "match": "\\$[A-Za-z_][A-Za-z0-9_]*"
+    },
+    "number": {
+      "name": "constant.numeric.weave",
+      "match": "\\b\\d+(\\.\\d+)?([eE][+-]?\\d+)?\\b"
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.weave",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "keyword.control.weave",
+          "match": "\\b(say|each|in|when|otherwise|until|to|give|stop|skip|expect|use|sync|snapshot|restore|import|repeat|while|try|rescue)\\b"
+        },
+        {
+          "name": "keyword.operator.word.weave",
+          "match": "\\b(and|or|not)\\b"
+        }
+      ]
+    },
+    "builtin-verb": {
+      "comment": "Address words, filters, actions and reads recognised by the Weave interpreter",
+      "name": "support.function.verb.weave",
+      "match": "\\b(zero|set|scale|add|clamp|noise|randomize|quantize|rescale|unit|flip|swap|copy|mix|forget|small|big|pos|neg|weak|strong|where|keep|map|count|mean|std|rms|min|max|norm|sum|absmean|median|amax|sparsity|l1|vals|since|quantile|show|describe|hist|grid|per|on|from|prune|demean|standardize|reorder|topk|smooth|rot|transpose|layer|out|tap|bias|tensor|row|col)\\b"
+    },
+    "builtin-function": {
+      "comment": "Built-in math / list / text functions (section 9 of the Weave reference)",
+      "name": "support.function.builtin.weave",
+      "match": "\\b(abs|sqrt|exp|log|floor|ceil|sin|cos|tanh|int|sign|round|pow|clamp|min|max|sum|avg|sorted|argmax|argmin|argsort|len|at|first|last|push|reverse|slice|has|join|str|pad|bars|pick|rand|randn|seed|kernel|tensor|tensors|shape)\\b(?=\\s*\\()"
+    },
+    "function-def": {
+      "patterns": [
+        {
+          "comment": "to name arg1 arg2 { ... } function definition",
+          "match": "\\b(to)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.control.weave" },
+            "2": { "name": "entity.name.function.weave" }
+          }
+        },
+        {
+          "comment": "name(args) function call",
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()",
+          "name": "entity.name.function.weave"
+        }
+      ]
+    },
+    "operator": {
+      "name": "keyword.operator.weave",
+      "match": "->|<-|\\.\\.|==|!=|<=|>=|[+\\-*/%^<>=]"
+    },
+    "punctuation": {
+      "patterns": [
+        { "name": "punctuation.definition.brace.weave", "match": "[{}]" },
+        { "name": "punctuation.definition.bracket.weave", "match": "[\\[\\]]" },
+        { "name": "punctuation.definition.paren.weave", "match": "[()]" },
+        { "name": "punctuation.separator.comma.weave", "match": "," }
+      ]
+    }
+  }
+}

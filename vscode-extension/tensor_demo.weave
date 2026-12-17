@@ -1,0 +1,16 @@
+-- Named-tensor addressing: works on .safetensors / .pt / .pth / .ckpt;
+-- a native .bin shows up as layers.N.weight / layers.N.bias.
+import "../test-models/test_conv.safetensors"
+
+say "tensors:" tensors("*")
+say "shape:" shape("layers.0.weight")
+
+tensor "layers.(0..1).weight" -> describe            -- two tensors at once
+tensor "layers.2" -> describe                        -- a module prefix takes weight AND bias
+tensor "*.bias" -> per tensor -> rms                 -- one number per bias vector
+tensor "layers.2.weight" -> per row -> norm          -- one number per output filter
+
+snapshot "start"
+tensor "layers.0.weight" -> map pick($row < 2, 0, $w)   -- zero the first two output filters
+d <- tensor "layers.0.weight" -> since "start"
+say "rms change: {$d:.5}"
