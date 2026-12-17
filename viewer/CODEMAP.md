@@ -1,7 +1,5 @@
 # Code map
 
-The viewer started as one large `main.rs`. It is now split by job, so you can find things by what they do.
-
 ```
 src/
   main.rs            entry point: parses the command line and opens the window
