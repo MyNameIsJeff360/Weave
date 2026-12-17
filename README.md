@@ -1,5 +1,8 @@
 # Weave
 
+* **Research Paper:** [Weave: Intent-Level Weight Editing for Convolutional Networks, with In-Place Mult](./Weave%20Intent-Level%20Weight%20Editing%20for%20Convolutional%20Networks,%20with%20In-Place%20Mult.pdf)
+* **Documentation:** [Weave Language Reference and User Guide](./Weave%20Language%20Reference%20and%20User%20Guide.pdf)
+
 Weave is a small scripting language, built into a native model viewer, for editing the weights of a trained neural network by intent instead of by offsets.
 
 How it works. You pick weights by address, either /layer/out/in/tap or tensor "*.mlp.down_proj.weight" by name. You pipe them through filters, actions and reads, for example /2..4/*/* -> small 0.02 -> zero. The selection is fixed when the pipe starts, and a script is all-or-nothing: if any statement fails, nothing changes. It has snapshots, undo, loops, functions and a since read that measures how far an edit moved the model.
